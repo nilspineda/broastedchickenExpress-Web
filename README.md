@@ -53,4 +53,4 @@ Todos los comandos deben ejecutarse desde la raíz del proyecto en una terminal:
 ---
 
 ## ✍️ Desarrollado por
-*   **Nils Pineda** - [Sitio Web / Enlaces](https://nilspineda.com)
+*   **Nils Pineda** - [Sitio Web ](https://nilspineda.com)
