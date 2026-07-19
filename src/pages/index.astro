@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import MenuItemCard from '../components/MenuItemCard.astro';
+import PortionsGrid from '../components/PortionsGrid.astro';
+import Locations from '../components/Locations.astro';
+import Footer from '../components/Footer.astro';
+
+const combosBroasted = [
+  {
+    title: "SNACKS (2 Presas)",
+    image: "/img/img webp/snaks.webp",
+    description: "Dos arepas, un acompañamiento y ensalada.",
+    price: "$18.700",
+    secondaryDescription: "Solo 2 Arepas y ensalada",
+    secondaryPrice: "$15.400",
+    badge: "Más Vendido"
+  },
+  {
+    title: "JUNIOR (3 Presas)",
+    image: "/img/img webp/junior.webp",
+    description: "Dos arepas, un acompañamiento y ensalada.",
+    price: "$24.600",
+    secondaryDescription: "Solo 2 Arepas y ensalada",
+    secondaryPrice: "$18.600"
+  },
+  {
+    title: "DINNER (4 Presas)",
+    image: "/img/img webp/dinner.webp",
+    description: "Un acompañamiento y 4 arepas.",
+    price: "$30.500",
+    secondaryDescription: "Solo 4 Arepas",
+    secondaryPrice: "$24.900"
+  },
+  {
+    title: "SPECIAL (6 Presas)",
+    image: "/img/img webp/special.webp",
+    description: "Un acompañamiento y 4 arepas.",
+    price: "$42.900",
+    secondaryDescription: "Solo 4 Arepas",
+    secondaryPrice: "$36.900"
+  },
+  {
+    title: "FAMILY (8 Presas)",
+    image: "/img/img webp/family.webp",
+    description: "Un acompañamiento y 4 arepas.",
+    price: "$53.200",
+    secondaryDescription: "Solo 4 arepas",
+    secondaryPrice: "$47.900"
+  },
+  {
+    title: "PICNIC (12 Presas)",
+    image: "/img/img webp/picnic.webp",
+    description: "Dos acompañamientos y 6 arepas.",
+    price: "$82.400",
+    secondaryDescription: "Solo 6 Arepas",
+    secondaryPrice: "$70.200"
+  },
+  {
+    title: "SUPER (16 Presas)",
+    image: "/img/img webp/super.webp",
+    description: "Dos acompañamientos y 8 arepas.",
+    price: "$103.900",
+    secondaryDescription: "Solo 4 Arepas", // preserved text from source HTML
+    secondaryPrice: "$92.100"
+  }
+];
+
+const especiales = [
+  {
+    title: "Costillas BBQ de Cerdo",
+    image: "/img/img webp/costillas-BBQ-de-cerdo.webp",
+    description: "300 gr de costilla de cerdo, 1 acompañamiento, ensalada y 1 arepa.",
+    price: "$36.900"
+  },
+  {
+    title: "Empanadas",
+    image: "/img/img webp/empanadas.webp",
+    description: "5 empanadas de papa acompañadas de limón y encurtido de jalapeño.",
+    price: "$20.300",
+    badge: "Para Compartir"
+  },
+  {
+    title: "Mojarra",
+    image: "/img/img webp/mojarra.webp",
+    description: "400 gr de mojarra, 1 acompañamiento, ensalada y 1 arepa.",
+    price: "$39.600"
+  },
+  {
+    title: "Alitas de la casa X6",
+    image: "/img/img webp/alitasX6.webp",
+    description: "6 alas de la casa y 1 acompañamiento.",
+    price: "$40.300"
+  },
+  {
+    title: "Chuleta de Cerdo",
+    image: "/img/img webp/chuletaCerdo.webp",
+    description: "400 gr de chuleta de cerdo, 1 acompañamiento y 1 arepa.",
+    price: "$39.600"
+  },
+  {
+    title: "Bagre",
+    image: "/img/img webp/bagre.webp",
+    description: "400 gr de bagre, 1 acompañamiento, ensalada y 1 arepa.",
+    price: "$39.600"
+  },
+  {
+    title: "Chicharrón",
+    image: "/img/img webp/chicharron.webp",
+    description: "300 gr de chicharrón, 1 acompañamiento y 2 arepas.",
+    price: "$25.500"
+  },
+  {
+    title: "Picada Súper",
+    image: "/img/img webp/picada-super.webp",
+    description: "300 gr de chicharrón, 350 gr de costilla, 8 alitas, 3 chorizos, 3 rellenas, 2 porciones de papa criolla, 5 yucas y 4 arepas.",
+    price: "$98.400"
+  },
+  {
+    title: "Picada Especial",
+    image: "/img/img webp/picada-especial.webp",
+    description: "300 gr de chicharrón, 300 gr de costilla, 4 alitas, 2 chorizos, 2 rellenas, 1 porción de papa criolla, 5 yucas y 2 arepas.",
+    price: "$66.400"
+  }
+];
+
+const combos = [
+  {
+    title: "Nuggets",
+    image: "/img/img webp/nuggets.webp",
+    description: "1 acompañamiento, ensalada, 1 arepa y bebida 7 Oz.",
+    price: "$22.900"
+  },
+  {
+    title: "Hamburguesa Chicken Burger",
+    image: "/img/img webp/hamburguesa.webp",
+    description: "1 acompañamiento y bebida 7 Oz.",
+    price: "$26.700",
+    badge: "Favorito"
+  },
+  {
+    title: "Pechuga a la plancha",
+    image: "/img/img webp/pechuga.webp",
+    description: "400 Gr de pechuga, 1 acompañamiento, ensalada, 1 arepa y bebida 7 Oz.",
+    price: "$23.100"
+  },
+  {
+    title: "Salchicha Alemana",
+    image: "/img/img webp/salchicha.jpg",
+    description: "400 Gr de pechuga, 1 acompañamiento, ensalada, 1 arepa y bebida 7 Oz.",
+    price: "$28.300"
+  }
+];
+
+const ensaladas = [
+  {
+    title: "Campesina con Pollo",
+    image: "/img/img webp/campesinaConPollo-1.webp",
+    description: "Pechuga tipo jamón, cama de lechuga, pepino cohombro, tomate cherry, maíz y queso.",
+    price: "$18.900"
+  },
+  {
+    title: "Campesina",
+    image: "/img/img webp/campesina.webp",
+    description: "Cama de lechuga, pepino cohombro, tomate cherry, maíz y queso.",
+    price: "$12.900"
+  }
+];
+
+const bebidas = [
+  { title: "Limonada", image: "/img/img webp/limonada.jpg", price: "$4.900" },
+  { title: "Jugos Naturales", image: "/img/img webp/jugosNaturales.jpg", price: "$4.900" },
+  { title: "Té", image: "/img/img webp/te.jpg", price: "$4.900" },
+  { title: "Agua", image: "/img/img webp/agua.jpg", price: "$4.900" },
+  { title: "Gaseosa 250ML", image: "/img/img webp/gaseosa250.jpg", price: "$3.900" },
+  { title: "Gaseosa 400ML", image: "/img/img webp/gaseosa400.jpg", price: "$4.900" },
+  { title: "Cola y Pola", image: "/img/img webp/colaypola.jpg", price: "$5.200" },
+  { title: "Cerveza", image: "/img/img webp/clubcolombia.jpg", price: "$5.200" }
+];
+---
+
+<Layout title="Broasted Chicken | Bogotá | Estilo Americano Real">
+  <Navbar />
+  <Hero />
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+    <!-- Section: Combos Broasted -->
+    <section id="broasted" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Nuestros Combos Broasted
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-3">
+          El más crujiente y delicioso pollo broasted preparado con nuestra receta original al estilo americano.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {combosBroasted.map((item) => (
+          <MenuItemCard {...item} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Especiales -->
+    <section id="especiales" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Nuestros Combos Especiales
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-3">
+          Platos variados y combinaciones ideales con carnes de cerdo, pescados, alitas y deliciosas empanadas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {especiales.map((item) => (
+          <MenuItemCard {...item} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Combos -->
+    <section id="combos" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Combos Personales
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-3">
+          Opciones individuales completas para saciar tu antojo a cualquier hora del día.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {combos.map((item) => (
+          <MenuItemCard {...item} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Porciones -->
+    <section id="porciones" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Porciones y Acompañamientos
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-3">
+          Completa tus platos con las mejores porciones tradicionales de la casa.
+        </p>
+      </div>
+
+      <PortionsGrid />
+    </section>
+
+    <!-- Section: Ensaladas -->
+    <section id="ensalada" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Ensaladas Frescas
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-3">
+          Opciones saludables y refrescantes perfectas para acompañar tus combos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        {ensaladas.map((item) => (
+          <MenuItemCard {...item} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Bebidas -->
+    <section id="bebidas" class="scroll-mt-24 space-y-10">
+      <div class="text-center max-w-xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          Bebidas
+        </h2>
+        <div class="h-1 w-20 bg-amber-500 mx-auto mt-4 rounded-full"></div>
+        <p class="text-stone-500 text-sm mt-2 opacity-50 text-xs">
+          *Las fotos de bebidas son exclusivamente de carácter ilustrativo
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+        {bebidas.map((item) => (
+          <div class="group bg-white rounded-2xl overflow-hidden border border-stone-100 shadow-sm p-4 flex flex-col items-center text-center hover:shadow-lg transition-all duration-300">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-stone-50 mb-3">
+              <img 
+                src={item.image} 
+                alt={item.title} 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <h4 class="font-bold text-stone-800 text-sm sm:text-base group-hover:text-amber-500 transition-colors">
+              {item.title}
+            </h4>
+            <span class="text-amber-600 font-extrabold text-sm sm:text-base mt-1">
+              {item.price}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section: Ubicación / Sedes -->
+    <section id="ubicacion" class="scroll-mt-24">
+      <Locations />
+    </section>
+  </main>
+
+  <!-- Floating WhatsApp CTA Button for Colombian mobile users -->
+  <a 
+    href="https://api.whatsapp.com/send/?phone=573208466963&text&type=phone_number&app_absent=0" 
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Pedir por WhatsApp"
+    class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-emerald-500 text-white rounded-full shadow-2xl hover:bg-emerald-600 transition-transform duration-300 hover:scale-110 active:scale-95 group"
+  >
+    <i class="fab fa-whatsapp text-2xl"></i>
+    <span class="absolute right-16 scale-0 bg-stone-900 text-white text-xs font-bold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 shadow-md">
+      ¡Pide por WhatsApp!
+    </span>
+  </a>
+
+  <Footer />
+</Layout>

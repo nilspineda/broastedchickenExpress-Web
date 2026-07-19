@@ -1,0 +1,133 @@
+---
+const locations = [
+  {
+    id: "heroes",
+    name: "C.C. Los Héroes (Sede Principal)",
+    address: "Auto. Norte # 72-12, Bogotá",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.5883019416565!2d-74.06267182411071!3d4.667253341944725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b3a7bd09d0d%3A0x2c905c3b04bef193!2sBROASTED%20CHICKEN%20C.C%20LOS%20H%C3%89ROES!5e0!3m2!1ses!2sco!4v1740686126259!5m2!1ses!2sco"
+  },
+  {
+    id: "esmeralda",
+    name: "La Esmeralda",
+    address: "Cra. 30 # 45-10, Bogotá",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63627.26131448614!2d-74.1629645513672!3d4.646819200000016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9b00780093db%3A0x5ff67d3e31d8ff8a!2sBROASTED%20CHICKEN%20EXPRESS%20LA%20ESMERALDA!5e0!3m2!1ses!2sco!4v1740685886535!5m2!1ses!2sco"
+  },
+  {
+    id: "villas",
+    name: "Sede Villas",
+    address: "Av. Suba # 115-58, Bogotá",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.3038823980464!2d-74.07200322411076!3d4.717183041512554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f85004270d1ab%3A0xba7d428d38f35a1a!2sBroasted%20Chicken%20-%20Sede%20Villas!5e0!3m2!1ses!2sco!4v1740685934416!5m2!1ses!2sco"
+  },
+  {
+    id: "barbara",
+    name: "Santa Bárbara",
+    address: "Cra. 7 # 116-60, Bogotá",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15425816.90404624!2d-107.5810290014433!3d19.279383632968177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9aae4856f493%3A0xe1d35de19eb5bb08!2sBROASTED%20CHICKEN%20EXPRESS%20SANTA%20BARBARA!5e0!3m2!1ses!2sco!4v1740685792556!5m2!1ses!2sco"
+  },
+  {
+    id: "cedritos",
+    name: "Cedritos",
+    address: "Cl. 140 # 11-45, Bogotá",
+    mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.2868557571965!2d-74.03534492411075!3d4.720155341486716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f85532f7cd9bf%3A0xd1b3eb7c7b4d2aa4!2sBROASTED%20CHICKEN%20EXPRESS%20CEDRITOS!5e0!3m2!1ses!2sco!4v1740685857631!5m2!1ses!2sco"
+  }
+];
+---
+
+<div class="bg-stone-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-stone-800">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left column: Navigation buttons -->
+    <div class="lg:col-span-5 flex flex-col justify-center space-y-3">
+      <div class="mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-500">¿Dónde encontrarnos?</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold mt-1">Nuestras Sedes</h3>
+        <p class="text-stone-400 text-sm mt-2">Selecciona una sede para ver su ubicación en el mapa y visitarnos.</p>
+      </div>
+
+      {locations.map((loc, idx) => (
+        <button
+          type="button"
+          data-target={loc.id}
+          data-map-url={loc.mapUrl}
+          class={`location-btn w-full text-left p-4 rounded-xl border transition-all duration-300 flex items-center justify-between group ${
+            idx === 0 
+              ? "bg-amber-500 border-amber-600 text-white shadow-md shadow-amber-950/20" 
+              : "bg-stone-800/50 border-stone-800 text-stone-300 hover:bg-stone-800 hover:text-white"
+          }`}
+        >
+          <div>
+            <p class="font-bold text-base">{loc.name}</p>
+            <p class={`text-xs mt-0.5 ${idx === 0 ? "text-amber-100" : "text-stone-400 group-hover:text-stone-300"}`}>
+              <i class="fas fa-map-marker-alt mr-1"></i> {loc.address}
+            </p>
+          </div>
+          <i class="fas fa-chevron-right text-xs opacity-50 group-hover:translate-x-1 transition-transform"></i>
+        </button>
+      ))}
+    </div>
+
+    <!-- Right column: The interactive iframe -->
+    <div class="lg:col-span-7 h-[350px] sm:h-[450px] rounded-2xl overflow-hidden border border-stone-800 shadow-inner relative bg-stone-950">
+      <!-- Loading indicator -->
+      <div id="map-loader" class="absolute inset-0 flex items-center justify-center bg-stone-950/90 z-10 transition-opacity duration-300 pointer-events-none opacity-0">
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+          <span class="text-sm text-stone-400 mt-3 font-semibold">Cargando mapa...</span>
+        </div>
+      </div>
+      
+      <iframe
+        id="location-iframe"
+        src={locations[0].mapUrl}
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-full"
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.location-btn');
+  const iframe = document.getElementById('location-iframe') as HTMLIFrameElement;
+  const loader = document.getElementById('map-loader');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Active states reset
+      buttons.forEach(b => {
+        b.classList.remove('bg-amber-500', 'border-amber-600', 'text-white', 'shadow-md', 'shadow-amber-950/20');
+        b.classList.add('bg-stone-800/50', 'border-stone-800', 'text-stone-300');
+        const desc = b.querySelector('p:last-child');
+        if (desc) {
+          desc.classList.remove('text-amber-100');
+          desc.classList.add('text-stone-400');
+        }
+      });
+
+      // Set active
+      btn.classList.add('bg-amber-500', 'border-amber-600', 'text-white', 'shadow-md', 'shadow-amber-950/20');
+      btn.classList.remove('bg-stone-800/50', 'border-stone-800', 'text-stone-300');
+      const activeDesc = btn.querySelector('p:last-child');
+      if (activeDesc) {
+        activeDesc.classList.add('text-amber-100');
+        activeDesc.classList.remove('text-stone-400');
+      }
+
+      // Change iframe src and trigger loading state
+      const newUrl = btn.getAttribute('data-map-url');
+      if (newUrl && iframe) {
+        if (loader) loader.classList.remove('opacity-0');
+        iframe.src = newUrl;
+      }
+    });
+  });
+
+  // Hide loader when iframe finishes loading
+  iframe?.addEventListener('load', () => {
+    if (loader) loader.classList.add('opacity-0');
+  });
+</script>
